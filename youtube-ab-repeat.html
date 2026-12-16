@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube A-B repeat · Repeatly</title><meta name="description" content="Mark the beginning and end of a passage, then listen to it several times in a row."><link rel="canonical" href="https://repeatlyextension.netlify.app/youtube-ab-repeat.html"><link rel="stylesheet" href="practice.css"></head>
+<body><main>
+<header><a href="./">↻ Repeatly</a><a class="cta" href="https://chromewebstore.google.com/detail/repeatly-loop-chain-youtu/mkpbpfhechamkebkgpdcfnkhfghdhgea">Add to Chrome</a></header>
+<section><h1>YouTube A-B repeat</h1><p>Mark the beginning and end of a passage, then listen to it several times in a row.</p><p>Set A just before the sound you want to hear. Set B after the last note or syllable. A small gap makes it easier to hear where the next pass starts.</p><p>Try a ten-second passage three times at normal speed. Move A forward a second if you hear too much of the previous line.</p></section>
+<section><h2>Try a loop</h2>
+<form><label>YouTube video URL<input required type="url" name="video" placeholder="https://www.youtube.com/watch?v=…"></label>
+<label>Ranges in seconds<input required name="parts" value="10-20"></label>
+<label>Passes<input type="number" min="1" max="9999" required name="count" value="3"></label>
+<label>Speed<select name="speed"><option>0.5</option><option>0.75</option><option selected>1</option><option>1.25</option><option>1.5</option><option>2</option></select></label>
+<button>Open practice link ↗</button><p role="status"></p></form>
+<small>Share the resulting address to send the video ID and practice settings to a friend. Anyone with the link can read them.</small></section>
+<a href="./#guides">All guides</a> · <a href="privacy.html">Privacy</a>
+</main><script src="loops.js"></script><script src="builder.js"></script></body></html>

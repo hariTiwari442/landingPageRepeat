@@ -106,7 +106,7 @@
 
     <div class="container">
       <h1>Privacy Policy</h1>
-      <p class="updated">Last updated: October 13, 2026</p>
+      <p class="updated">Last updated: December 17, 2026</p>
 
       <p>
         Repeatly is a Chrome extension built by an indie developer. Your privacy matters.
@@ -116,11 +116,7 @@
 
       <div class="callout">
         <p>
-          <strong>Short version:</strong> Repeatly collects anonymous usage statistics —
-          counts and durations only, never video titles, URLs, or browsing history. No
-          personal information, no ads, no cross-site tracking. Everything else — including
-          the titles of videos you choose to save to your personal library — is stored
-          locally on your device and never transmitted anywhere.
+          Practice history and saved loops stay on your device by default. Repeatly sends usage events to Aptabase. Review the sharing details below before creating a link.
         </p>
       </div>
 
@@ -139,7 +135,7 @@
         <li>
           <strong>Feature usage counts</strong> — anonymous counts of interactions like
           opening the panel, starting a loop, changing playback speed, saving a loop to
-          your library, or clicking the rate button.
+          your library, seeing or responding to a review prompt, sharing, returning to practice after 7 or 30 days, opening a shared link or clicking through to the store. Events can include the prompt variant, app version and browser language. The shared page uses a fresh random session ID per load.
         </li>
         <li>
           <strong>Loop metadata</strong> — the <em>type</em> of loop you started
@@ -154,14 +150,14 @@
         </li>
       </ul>
 
-      <h2>What Repeatly does NOT collect</h2>
+      <h2>What we exclude from analytics</h2>
       <ul>
         <li>Your name, email address, or account information</li>
         <li>URLs of YouTube videos you watch</li>
         <li>Titles, video IDs, channel names, descriptions, comments, or transcripts</li>
         <li>Your browsing or watch history</li>
         <li>Specific timestamps of your start/end points</li>
-        <li>IP addresses or precise location</li>
+        <li>Precise location</li>
         <li>Browsing history or other websites you visit</li>
         <li>Passwords, financial details, or authentication tokens</li>
         <li>Any personally identifiable information</li>
@@ -169,18 +165,16 @@
 
       <h2>What is stored locally in your browser</h2>
       <p>
-        Repeatly saves the following data using Chrome's local storage API. This data
-        <strong>never leaves your browser</strong>, is never sent to us or any third party,
-        and is only used to make the extension work smoothly for you:
+        Chrome extension storage holds the following data on your device.
       </p>
       <ul>
+        <li>Review preferences, practice dates, session counts, lifetime repetitions, estimated duration, streak and recent daily video IDs for weekly totals</li>
         <li>Loop settings per video (start/end times, segment configuration, repeat count)</li>
         <li>Whether your loop was active when you last closed the panel</li>
         <li>
           <strong>Your saved loops library ("My Loops")</strong> — if you choose to save a
           loop, we store the video's title and ID along with your start/end times, entirely
-          on your device, so you can find and revisit it later. This never leaves your
-          browser and is never sent to us.
+          on your device, so you can find and revisit it later. Sharing a collection excludes saved titles.
         </li>
         <li>Anonymous session identifier</li>
       </ul>
@@ -215,12 +209,9 @@
         <a href="https://aptabase.com/legal/privacy" target="_blank" rel="noopener">aptabase.com/legal/privacy</a>.
       </p>
 
-      <h2>Data sharing</h2>
-      <p>
-        <strong>We do not sell, transfer, or share your data with anyone</strong>,
-        for any purpose, including advertising, marketing, or research. There are no
-        exceptions.
-      </p>
+      <h2>Sharing and playback</h2>
+      <p>Anyone with a practice link can read the selected video IDs, timings, playback speeds, repetitions and collection name. These are encoded in the URL fragment and excluded from analytics. Links can be forwarded and cannot be revoked. A recap image shows totals, dates and streaks. Copying places the chosen content on your clipboard. Opening WhatsApp passes your message and link to WhatsApp. The system share sheet passes content to your chosen app.</p>
+      <p>When you load a shared player, YouTube receives the video ID and handles playback under its own policies. As with other web requests, hosting and analytics services receive network information such as IP addresses.</p>
 
       <h2>Your rights</h2>
       <p>
