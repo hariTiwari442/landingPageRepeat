@@ -21,4 +21,11 @@ iframe,#player{aspect-ratio:16/9;background:#09090b}
 #choices label{cursor:pointer;display:block;padding:10px 6px;border-bottom:1px solid #393940}
 input[type=checkbox]{accent-color:#ff7972;margin-right:10px}
 #choices small{margin:2px 0 0 27px}
+#loop-track{position:relative;height:6px;margin:16px 5px;border-radius:4px;background:#484851}
+#loop-range{position:absolute;inset-block:0;min-width:2px;background:#51cf66;box-shadow:0 0 8px #51cf6644}
+#loop-range::before,#loop-range::after{content:"";position:absolute;top:-3px;width:3px;height:12px;border-radius:2px;background:#70e785}
+#loop-range::before{left:0}
+#loop-range::after{right:0}
+#loop-position{position:absolute;top:50%;transform:translate(-50%,-50%);width:11px;height:11px;border-radius:50%;background:white;box-shadow:0 0 0 2px #1b1b21}
+#loop-track:not([hidden]) + [role=status]{color:#70e785}
 [hidden]{display:none!important}

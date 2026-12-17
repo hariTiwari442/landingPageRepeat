@@ -2,6 +2,9 @@ const $ = sel => document.querySelector(sel);
 const statusLine = $("[role=status]");
 const select = $("select");
 const start = $("#start");
+const track = $("#loop-track");
+const range = $("#loop-range");
+const position = $("#loop-position");
 let data, item, player, segment, passes, timer, pending, finished;
 try { data = RepeatlyLinks.decode(location.hash.slice(1)); } catch {}
 if (data) {
@@ -15,7 +18,22 @@ if (data) {
 $("#install").onclick=()=>growthEvent("shared_install_click");
 window.onhashchange=()=>location.reload();
 
+// Use the full video duration so both boundaries line up with YouTube's timeline.
+function updateRange(time, duration) {
+  if (item.mode==="time" || !Number.isFinite(duration) || duration<=0) {
+    track.hidden=true;
+    return;
+  }
+  const [a,b]=item.parts[segment];
+  const percent = seconds => Math.min(100,Math.max(0,seconds/duration*100))+"%";
+  range.style.left=percent(a);
+  range.style.width=percent(Math.min(duration,b)-a);
+  position.style.left=percent(time);
+  track.hidden=a>=duration;
+}
+
 function choose() {
+  track.hidden=true;
   clearInterval(timer);
   player?.destroy();
   player=null;
@@ -37,6 +55,7 @@ function choose() {
   };
 }
 function failed() {
+  track.hidden=true;
   clearInterval(timer);
   statusLine.textContent="Unable to play here. Try again or open on YouTube.";
   start.hidden=false;
@@ -89,18 +108,21 @@ function reset() {
 function seek() {
   pending=Date.now();
   player.seekTo(item.parts[segment][0],true);
+  updateRange(item.parts[segment][0],player.getDuration());
   statusLine.textContent=item.mode==="time" ? "Starting video…" : "Pass "+(passes+1);
 }
 function tick() {
   const t=player.getCurrentTime();
   const [a,b]=item.parts[segment];
-  if (player.getDuration() && a>=player.getDuration()) {
+  const duration=player.getDuration();
+  if (duration && a>=duration) {
     player.pauseVideo();
     failed();
     return;
   }
   if (pending && (t<a-0.25 || t>=b) && Date.now()-pending<1000) return;
   pending=0;
+  updateRange(t,duration);
   if (t>=b) advance();
   else if (t<a-0.25) seek();
 }
@@ -109,6 +131,7 @@ function advance() {
     segment=0;
     if (++passes===item.count) {
       finished=true;
+      track.hidden=true;
       clearInterval(timer);
       // A shared URL does not include the sender's YouTube queue.
       if (item.after!=="continue") player.pauseVideo();
