@@ -6,7 +6,7 @@ let data, item, player, segment, passes, timer, pending, finished;
 try { data = RepeatlyLinks.decode(location.hash.slice(1)); } catch {}
 if (data) {
   growthEvent("shared_visit",{collection:data.items.length>1});
-  $("#title").textContent=data.name;
+  $("h1").textContent=data.name || "Shared loop";
   data.items.forEach((entry,i)=>select.add(new Option((i+1)+". "+RepeatlyLinks.describe(entry),i)));
   select.hidden=data.items.length===1;
   select.onchange=choose;
@@ -23,9 +23,9 @@ function choose() {
   $("#details").textContent=RepeatlyLinks.describe(item);
   $("#fallback").href="https://www.youtube.com/watch?v="+item.videoId+"&t="+Math.floor(item.parts[0][0])+"s";
   $("#fallback").hidden=false;
-  statusLine.textContent="Load the video here to practice this loop.";
+  statusLine.textContent="";
   start.hidden=false;
-  start.textContent="Load YouTube player";
+  start.textContent=item.mode==="time" ? "Play from timestamp" : "Play loop";
   start.onclick=()=>{
     start.hidden=true;
     statusLine.textContent="Loading YouTube…";
@@ -38,7 +38,10 @@ function choose() {
 }
 function failed() {
   clearInterval(timer);
-  statusLine.textContent="Unable to play this loop here. Try the YouTube link below.";
+  statusLine.textContent="Unable to play here. Try again or open on YouTube.";
+  start.hidden=false;
+  start.textContent="Retry";
+  start.onclick=()=>{ choose(); start.click(); };
 }
 window.onYouTubeIframeAPIReady=()=>{ if (start.hidden) mount(); };
 
@@ -52,21 +55,25 @@ function mount() {
       onReady:({target})=>{
         if (player!==target) return;
         start.hidden=false;
-        start.textContent="Start loop";
+        start.textContent=item.mode==="time" ? "Play from timestamp" : "Start loop";
         start.onclick=()=>{ reset(); player.playVideo(); };
-        reset();
+        start.onclick();
       },
-      onError:failed,
+      onAutoplayBlocked:({target})=>{
+        if (target===player) statusLine.textContent="Tap Play to start the video.";
+      },
+      onError:({target})=>{ if (target===player) failed(); },
       onStateChange:({target,data:state})=>{
         if (player!==target || finished) return;
         if (state===1) {
-          start.textContent="Restart loop";
+          start.textContent=item.mode==="time" ? "Replay from timestamp" : "Restart loop";
+          statusLine.textContent=item.mode==="time" ? "Playing from timestamp" : "Pass "+(passes+1);
           if (target.getPlaybackRate()!==item.speed) target.setPlaybackRate(item.speed);
           clearInterval(timer);
-          timer=setInterval(tick,80);
+          if (item.mode!=="time") timer=setInterval(tick,80);
         } else {
           clearInterval(timer);
-          if (state===0 && !pending) advance();
+          if (state===0 && item.mode!=="time" && !pending) advance();
         }
       }
     }
@@ -82,7 +89,7 @@ function reset() {
 function seek() {
   pending=Date.now();
   player.seekTo(item.parts[segment][0],true);
-  statusLine.textContent="Pass "+(passes+1)+" · Segment "+(segment+1)+" of "+item.parts.length;
+  statusLine.textContent=item.mode==="time" ? "Starting video…" : "Pass "+(passes+1);
 }
 function tick() {
   const t=player.getCurrentTime();
@@ -103,8 +110,9 @@ function advance() {
     if (++passes===item.count) {
       finished=true;
       clearInterval(timer);
-      player.pauseVideo();
-      statusLine.textContent="Complete · "+passes+" passes";
+      // A shared URL does not include the sender's YouTube queue.
+      if (item.after!=="continue") player.pauseVideo();
+      statusLine.textContent="Complete · "+passes+(passes===1 ? " pass" : " passes");
       return;
     }
   }
